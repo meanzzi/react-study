@@ -1,22 +1,17 @@
-import { memo, useState } from "react";
+import { BrowserRouter, Routes, Route } from "react-router-dom";
+import Home from "./pages/Home";
+import HeavyChartTest from "./pages/HeavyChartTest";
+import Parent from "./pages/ChildParent";
 
-const Child = memo(({ onClick }) => {
-  console.log("Child 렌더링됨");
-  return <button onClick={onClick}>클릭</button>;
-});
-
-export default function Parent() {
-  const [count, setCount] = useState(0);
-
-  const handleClick = () => {
-    console.log("clicked");
-  };
-
+export default function App() {
   return (
-    <div>
-      <p>{count}</p>
-      <button onClick={() => setCount((c) => c + 1)}>+1</button>
-      <Child onClick={handleClick} />
-    </div>
+    <BrowserRouter>
+      <Routes>
+        <Route path="/" element={<Home />} />
+        <Route path="/parent" element={<Parent />} />
+
+        <Route path="/chart" element={<HeavyChartTest />} />
+      </Routes>
+    </BrowserRouter>
   );
 }
